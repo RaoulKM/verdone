@@ -31,8 +31,8 @@ export function WatchCard({ w, tone = "dark" }: { w: CardWatch; tone?: "dark" | 
         ) : null}
       </div>
       <div className="flex items-baseline justify-between gap-3 pt-5">
-        <p className={`font-serif text-[28px] ${dark ? "text-ivory" : "text-ink"}`}>{w.name}</p>
-        <p className={`text-[13px] ${dark ? "text-gold-light" : "text-gold-dark"}`}>{money(w.salePrice)} FCFA</p>
+        <p className={`font-serif text-[26px] leading-tight ${dark ? "text-ivory" : "text-ink"}`}>{w.name}</p>
+        <p className={`flex-none whitespace-nowrap text-[13px] ${dark ? "text-gold-light" : "text-gold-dark"}`}>{money(w.salePrice)} FCFA</p>
       </div>
       <p className={`mt-1.5 text-[11px] uppercase tracking-[.25em] ${dark ? "text-sage" : "text-[#4a5a53]"}`}>
         {[w.brand?.name, w.shortLabel].filter(Boolean).join(" · ")}
