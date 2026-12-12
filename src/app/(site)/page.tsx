@@ -31,7 +31,7 @@ export default async function Home() {
         <div className="v-down relative z-10" style={{ ["--d" as string]: "300ms" }}><SiteHeader overlay /></div>
         <div className="relative mx-auto flex w-full max-w-[1320px] flex-1 items-end px-5 md:items-center md:px-10">
           <div className="max-w-[700px] pt-16 pb-16 md:pt-20 md:pb-28">
-            <p className="eyebrow v-line v-in mb-7" style={{ ["--d" as string]: "200ms" }}>Collection {new Date().getFullYear() + 1}</p>
+            <p className="eyebrow v-line v-in mb-7" style={{ ["--d" as string]: "200ms" }}>Collection {new Date().getFullYear()}</p>
             <h1 className="font-serif text-[54px] leading-[.95] font-light sm:text-7xl md:text-[104px]">
               <span className="v-in block" style={{ ["--d" as string]: "350ms" }}>Le temps</span>
               <span className="v-in block" style={{ ["--d" as string]: "550ms" }}>se porte <em className="text-gold-light">avec éclat.</em></span>

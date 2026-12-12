@@ -1,11 +1,18 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import { fcfa } from "@/lib/format";
+
 type Series = { values: number[]; color: string; glow?: boolean; area?: boolean; dashed?: boolean; label: string };
 
-/** Graphique en courbes (SVG, rendu serveur). */
+/** Graphique en courbes interactif : tracé animé à l'ouverture, curseur + infobulle au survol / toucher. */
 function ChartSvg({
-  series, labels, height = 266, unit = 1_000_000, unitLabel = "M", highlight, ariaLabel, smooth = true, W = 640, uid = "c", className = "",
+  series, labels, tipLabels, height = 266, unit = 1_000_000, unitLabel = "M", highlight, ariaLabel, smooth = true, W = 640, uid = "c", className = "",
 }: {
   series: Series[];
   labels: string[];
+  /** Libellés plus complets pour l'infobulle (sinon ceux de l'axe) */
+  tipLabels?: string[];
   height?: number;
   unit?: number;
   unitLabel?: string;
@@ -37,14 +44,34 @@ function ChartSvg({
     }
     return d;
   };
+  const [hover, setHover] = useState<number | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const pick = (clientX: number) => {
+    const r = svgRef.current?.getBoundingClientRect();
+    if (!r || n === 0) return;
+    const x = ((clientX - r.left) / r.width) * W;
+    setHover(Math.max(0, Math.min(n - 1, Math.round(((x - left) / (right - left)) * (n - 1)))));
+  };
   const labelEvery = n > 16 ? Math.ceil(n / (W > 800 ? 16 : 12)) : 1;
   const hx = highlight ? X(highlight.index) : 0;
   const hy = highlight ? Y(series[0]?.values[highlight.index] ?? 0) : 0;
   const boxX = highlight ? (hx > W / 2 ? hx - 150 : hx + 18) : 0;
   const fmt = (v: number) => `${String(+v.toFixed(2)).replace(".", ",")}${unitLabel ? ` ${unitLabel}` : ""}`;
 
+  const shown = series.filter((s) => hover !== null && s.values[hover] !== undefined);
+  const hxv = hover !== null ? X(hover) : 0;
   return (
-    <svg viewBox={`0 0 ${W} ${height}`} className={`block h-auto w-full font-sans ${className}`} role="img" aria-label={ariaLabel}>
+    <div className={`v-chart relative select-none ${className}`}>
+    <svg
+      ref={svgRef}
+      viewBox={`0 0 ${W} ${height}`}
+      className="block h-auto w-full touch-pan-y font-sans"
+      role="img"
+      aria-label={ariaLabel}
+      onPointerMove={(e) => pick(e.clientX)}
+      onPointerDown={(e) => pick(e.clientX)}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHover(null); }}
+    >
       <defs>
         {series.map((s, i) => (
           <linearGradient key={i} id={`${uid}-area-${i}`} x1="0" y1="0" x2="0" y2="1">
@@ -67,18 +94,29 @@ function ChartSvg({
           </g>
         );
       })}
-      {highlight && <circle cx={hx} cy={hy} r="120" fill={`url(#${uid}-glow)`} />}
+      {highlight && <circle className="v-chart-fade" cx={hx} cy={hy} r="120" fill={`url(#${uid}-glow)`} />}
       {series.map((s, i) => {
         const d = path(s.values);
         return (
           <g key={s.label}>
-            {s.area && s.values.length > 0 && <path d={`${d} L${X(s.values.length - 1)} ${bottom} L${left} ${bottom} Z`} fill={`url(#${uid}-area-${i})`} />}
-            <path d={d} fill="none" stroke={s.color} strokeWidth={s.dashed ? 1.5 : 2.5} strokeDasharray={s.dashed ? "5 5" : undefined} filter={s.glow ? `url(#${uid}-lineGlow)` : undefined} />
+            {s.area && s.values.length > 0 && <path className="v-chart-area" d={`${d} L${X(s.values.length - 1)} ${bottom} L${left} ${bottom} Z`} fill={`url(#${uid}-area-${i})`} />}
+            <path
+              className={s.dashed ? "v-chart-fade" : "v-chart-line"}
+              style={{ ["--i" as string]: i }}
+              pathLength={s.dashed ? undefined : 1}
+              d={d}
+              fill="none"
+              stroke={s.color}
+              strokeWidth={s.dashed ? 1.5 : 2.5}
+              strokeLinecap="round"
+              strokeDasharray={s.dashed ? "5 5" : undefined}
+              filter={s.glow ? `url(#${uid}-lineGlow)` : undefined}
+            />
           </g>
         );
       })}
-      {highlight && (
-        <g>
+      {highlight && hover === null && (
+        <g className="v-chart-pop">
           <line x1={hx} x2={hx} y1={top} y2={bottom} stroke="#D4AF5A" strokeOpacity=".5" strokeDasharray="3 4" />
           <circle cx={hx} cy={hy} r="7" fill="#0C1813" stroke="#E2C077" strokeWidth="3" />
           <rect x={boxX} y={Math.max(2, hy - 26)} width="132" height="46" rx="10" fill="#1B3226" stroke="rgba(212,175,90,.5)" />
@@ -86,8 +124,36 @@ function ChartSvg({
           <text x={boxX + 12} y={Math.max(2, hy - 26) + 37} fontSize="10.5" fill="#8FA39A">{highlight.subtitle}</text>
         </g>
       )}
-      {labels.map((l, i) => (i % labelEvery === 0 || i === n - 1 ? <text key={i} x={X(i)} y={height - 10} textAnchor="middle" fontSize="11" fill="#7F938A">{l}</text> : null))}
+      {hover !== null && (
+        <g pointerEvents="none">
+          <line x1={hxv} x2={hxv} y1={top} y2={bottom} stroke="#D4AF5A" strokeOpacity=".55" strokeDasharray="3 4" />
+          {shown.map((s) => (
+            <circle key={s.label} cx={hxv} cy={Y(s.values[hover])} r="5.5" fill="#0C1813" stroke={s.color} strokeWidth="2.5" />
+          ))}
+        </g>
+      )}
+      {labels.map((l, i) => (i % labelEvery === 0 || i === n - 1 ? <text key={i} x={X(i)} y={height - 10} textAnchor="middle" fontSize="11" fill={hover === i ? "#E2C077" : "#7F938A"}>{l}</text> : null))}
+      <rect x={left} y={top} width={right - left} height={bottom - top} fill="transparent" style={{ cursor: "crosshair" }} />
     </svg>
+    {hover !== null && shown.length > 0 && (
+      <div
+        className="pointer-events-none absolute z-10 min-w-[170px] rounded-xl border border-gold/40 bg-[#14261d]/95 px-3.5 py-2.5 shadow-[0_12px_30px_rgba(0,0,0,.45)] backdrop-blur"
+        style={{
+          left: `${(hxv / W) * 100}%`,
+          top: 4,
+          transform: hxv > W * 0.62 ? "translateX(calc(-100% - 14px))" : "translateX(14px)",
+        }}
+      >
+        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-gold-light">{tipLabels?.[hover] ?? labels[hover]}</p>
+        {shown.map((s) => (
+          <p key={s.label} className="flex items-center justify-between gap-4 text-[12px] leading-6 text-[#c9d3cd]">
+            <span className="flex items-center gap-2"><i className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />{s.label}</span>
+            <b className="font-semibold text-ivory">{fcfa(s.values[hover])}</b>
+          </p>
+        ))}
+      </div>
+    )}
+    </div>
   );
 }
 
@@ -106,10 +172,9 @@ export function Sparkline({ values, color = "#3DBE4A" }: { values: number[]; col
 
 type ChartProps = Omit<Parameters<typeof ChartSvg>[0], "W" | "uid" | "className">;
 
-let seq = 0;
 /** Version étroite sur mobile/tablette, version large (texte lisible, moins haute) sur grand écran. */
 export function AreaChart(props: ChartProps) {
-  const uid = `ch${++seq}`;
+  const uid = `ch${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const h = props.height ?? 266;
   return (
     <>

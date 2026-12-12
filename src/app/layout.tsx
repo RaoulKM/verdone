@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
+import { IntroSplash } from "@/components/IntroSplash";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <IntroSplash />
+        {children}
+      </body>
     </html>
   );
 }

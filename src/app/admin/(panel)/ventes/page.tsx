@@ -58,6 +58,7 @@ export default async function Ventes({ searchParams }: { searchParams: Promise<{
           <AreaChart
             ariaLabel="Cumul des ventes du mois"
             labels={labels}
+            tipLabels={labels.map((d) => `${d} ${monthName} ${year}`)}
             unit={big ? 1_000_000 : 1000}
             unitLabel={big ? "M" : "k"}
             series={[
