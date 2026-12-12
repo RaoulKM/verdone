@@ -1,0 +1,87 @@
+import Link from "next/link";
+import Image from "next/image";
+import { requireUser } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { money } from "@/lib/format";
+import { monthStart, nowDouala, salesBetween } from "@/lib/stats";
+import { LogoMark } from "@/components/Logo";
+import { NavLinks } from "@/components/admin/NavLinks";
+import { logout } from "../actions";
+
+export const dynamic = "force-dynamic";
+
+export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  const user = await requireUser();
+  const { year, month } = nowDouala();
+  const from = monthStart(year, month);
+  const to = monthStart(month === 11 ? year + 1 : year, (month + 1) % 12);
+  const prevFrom = monthStart(month === 0 ? year - 1 : year, (month + 11) % 12);
+  const [cur, prev, pending, star] = await Promise.all([
+    salesBetween(from, to),
+    salesBetween(prevFrom, from),
+    prisma.contactRequest.count({ where: { handled: false } }),
+    prisma.sale.groupBy({ by: ["watchId"], where: { soldAt: { gte: from, lt: to } }, _count: true, orderBy: { _count: { watchId: "desc" } }, take: 1 }),
+  ]);
+  const starWatch = star[0]
+    ? await prisma.watch.findUnique({ where: { id: star[0].watchId }, select: { id: true, name: true, stockQty: true, images: { orderBy: { position: "asc" }, take: 1 } } })
+    : null;
+  const evo = prev.ttc ? Math.round(((cur.ttc - prev.ttc) / prev.ttc) * 100) : null;
+  const rate = cur.ht ? Math.round((cur.margin / cur.ht) * 100) : 0;
+  const initials = user.name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+
+  return (
+    <div className="min-h-screen bg-[#4f6457] p-4 text-[#e9ede6] md:p-8">
+      <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[30px] bg-panel p-5 shadow-[0_40px_90px_rgba(0,0,0,.45)]">
+        <header className="flex flex-wrap items-center gap-3.5 px-1 pt-1 pb-5">
+          <Link href="/admin" className="flex w-[210px] items-center gap-3" aria-label="Verdone admin">
+            <LogoMark size={38} filled />
+            <span className="font-serif text-[22px] font-semibold tracking-[.3em] text-gold">VERDONE</span>
+          </Link>
+          <div className="flex items-center gap-3 pr-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1e4a35] text-[13px] font-bold text-gold-light outline-2 outline-offset-2 outline-gold">{initials}</div>
+            <div><p className="text-sm font-semibold">{user.name}</p><p className="text-xs text-sage">{user.role === "ADMIN" ? "Administrateur" : "Vendeur"}</p></div>
+          </div>
+          <div className="rounded-xl border border-white/[.06] bg-card px-3.5 py-2">
+            <p className="text-[11px] text-sage">CA du mois {evo !== null && <span className={`font-bold ${evo >= 0 ? "text-leaf-light" : "text-coral"}`}>{evo >= 0 ? "▲" : "▼"} {Math.abs(evo)} %</span>}</p>
+            <p className="mt-0.5 text-[15px] font-bold">{money(cur.ttc)} FCFA</p>
+          </div>
+          <div className="rounded-xl border border-white/[.06] bg-card px-3.5 py-2">
+            <p className="text-[11px] text-sage">Bénéfice <span className="font-bold text-gold-light">{rate} %</span></p>
+            <p className="mt-0.5 text-[15px] font-bold">{money(cur.margin)} FCFA</p>
+          </div>
+          <div className="ml-auto flex items-center gap-2.5">
+            <Link href="/admin/ventes#vente" className="btn-admin">+ Enregistrer une vente</Link>
+          </div>
+        </header>
+
+        <div className="flex flex-wrap items-start gap-5">
+          <aside className="flex max-w-[220px] flex-1 basis-[200px] flex-col gap-1.5">
+            <div className="mb-3.5 flex rounded-xl bg-card p-1 text-[13px]">
+              <span className="flex-1 rounded-[9px] bg-[#1e3a2d] py-2 text-center font-semibold">Boutique</span>
+              <Link href="/" className="flex-1 py-2 text-center text-sage hover:text-[#e9ede6]">Site ↗</Link>
+            </div>
+            <NavLinks pendingRequests={pending} />
+            {starWatch && (
+              <div className="mt-5 overflow-hidden rounded-[18px] border border-gold/30 bg-card">
+                <div className="relative h-[150px] bg-ink-3">
+                  {starWatch.images[0] && <Image src={starWatch.images[0].url} alt={starWatch.name} fill sizes="220px" className="object-cover" />}
+                </div>
+                <div className="p-4">
+                  <p className="font-serif text-[22px] leading-tight font-semibold">{starWatch.name}<br />est la plus vendue</p>
+                  <p className="mt-1.5 mb-3 text-xs text-sage">{star[0]._count} vente{star[0]._count > 1 ? "s" : ""} ce mois · {starWatch.stockQty} en stock</p>
+                  <Link href={`/admin/catalogue/${starWatch.id}`} className="btn-admin w-full !min-h-10">Voir la fiche</Link>
+                </div>
+              </div>
+            )}
+            <form action={logout} className="mt-3">
+              <button className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13px] text-sage hover:text-[#e9ede6]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M9 4H5v16h4M16 16l4-4-4-4M20 12H9" /></svg>Déconnexion
+              </button>
+            </form>
+          </aside>
+          <div className="flex min-w-0 flex-[999_1_560px] flex-wrap items-start gap-5">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}

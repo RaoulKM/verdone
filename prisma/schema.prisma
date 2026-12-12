@@ -1,0 +1,185 @@
+// Verdone — schéma de base de données (PostgreSQL / Neon)
+// Tous les montants sont en FCFA entiers (pas de centimes).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum Gender {
+  HOMME
+  FEMME
+  MIXTE
+}
+
+enum PaymentMethod {
+  ESPECES
+  MOBILE_MONEY
+  CARTE
+  VIREMENT
+}
+
+enum PaymentStatus {
+  PAYE
+  ACOMPTE
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  sales        Sale[]
+  entries      StockEntry[]
+}
+
+model Brand {
+  id      String  @id @default(cuid())
+  name    String  @unique
+  watches Watch[]
+}
+
+model Supplier {
+  id      String       @id @default(cuid())
+  name    String       @unique
+  phone   String?
+  email   String?
+  entries StockEntry[]
+}
+
+model Watch {
+  id              String       @id @default(cuid())
+  slug            String       @unique
+  name            String
+  reference       String       @unique
+  brandId         String?
+  brand           Brand?       @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  gender          Gender       @default(HOMME)
+  movement        String?
+  diameterMm      Int?
+  caseMaterial    String?
+  strap           String?
+  glass           String?
+  waterResistance String?
+  shortLabel      String? // ex. "Or · Cadran vert"
+  description     String?
+  /// Prix de vente TTC affiché sur le site
+  salePrice       Int          @default(0)
+  /// Taux de TVA en pourcentage (ex. 19.25)
+  vatRate         Decimal      @default(19.25) @db.Decimal(5, 2)
+  alertThreshold  Int          @default(2)
+  published       Boolean      @default(false)
+  featured        Boolean      @default(false)
+  tag             String? // ex. "Nouveau", "Dernière pièce"
+  /// Stock courant (mis à jour par les entrées et les ventes)
+  stockQty        Int          @default(0)
+  /// Coût de revient moyen pondéré d'une pièce en stock
+  avgCost         Int          @default(0)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  images          WatchImage[]
+  entries         StockEntry[]
+  sales           Sale[]
+  contacts        ContactRequest[]
+
+  @@index([published, featured])
+}
+
+model WatchImage {
+  id       String @id @default(cuid())
+  watchId  String
+  watch    Watch  @relation(fields: [watchId], references: [id], onDelete: Cascade)
+  url      String
+  alt      String?
+  position Int    @default(0)
+
+  @@index([watchId, position])
+}
+
+model StockEntry {
+  id                String    @id @default(cuid())
+  number            String    @unique // E-0001
+  watchId           String
+  watch             Watch     @relation(fields: [watchId], references: [id], onDelete: Restrict)
+  supplierId        String?
+  supplier          Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  receivedAt        DateTime  @default(now())
+  quantity          Int
+  unitPurchasePrice Int
+  shippingTotal     Int       @default(0)
+  /// Droits de douane + taxes à l'import, en % du prix d'achat
+  dutyRate          Decimal   @default(0) @db.Decimal(5, 2)
+  unitShipping      Int
+  unitDuty          Int
+  unitLandedCost    Int
+  totalCost         Int
+  invoiceRef        String?
+  note              String?
+  createdById       String?
+  createdBy         User?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt         DateTime  @default(now())
+
+  @@index([receivedAt])
+}
+
+model Sale {
+  id            String        @id @default(cuid())
+  number        String        @unique // F-0001
+  watchId       String
+  watch         Watch         @relation(fields: [watchId], references: [id], onDelete: Restrict)
+  soldAt        DateTime      @default(now())
+  customerName  String?
+  customerPhone String?
+  unitPriceTtc  Int
+  discount      Int           @default(0)
+  vatApplied    Boolean       @default(true)
+  vatRate       Decimal       @db.Decimal(5, 2)
+  totalTtc      Int
+  vatAmount     Int
+  totalHt       Int
+  /// Coût de revient de la pièce au moment de la vente
+  unitCost      Int
+  margin        Int
+  paymentMethod PaymentMethod @default(ESPECES)
+  paymentStatus PaymentStatus @default(PAYE)
+  note          String?
+  createdById   String?
+  createdBy     User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt     DateTime      @default(now())
+
+  @@index([soldAt])
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model ContactRequest {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  email     String?
+  watchId   String?
+  watch     Watch?   @relation(fields: [watchId], references: [id], onDelete: SetNull)
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
