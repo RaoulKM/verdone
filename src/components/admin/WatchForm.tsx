@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { upload } from "@vercel/blob/client";
+import { upload, uploadPresigned } from "@vercel/blob/client";
 import type { FormState } from "@/app/admin/actions";
 import { FormStatus } from "./FormStatus";
 
@@ -21,7 +21,8 @@ export function WatchForm({
   submitLabel: string;
   defaultVat: number;
   /** true sur Vercel : les photos partent directement vers Vercel Blob */
-  directUpload?: boolean;
+  /** "token" : jeton Blob classique ; "oidc" : nouveau mode Vercel (BLOB_STORE_ID) ; false : envoi au serveur */
+  directUpload?: false | "token" | "oidc";
 }) {
   async function submit(prev: FormState, form: FormData): Promise<FormState> {
     if (directUpload) {
@@ -30,7 +31,8 @@ export function WatchForm({
       try {
         for (const f of files) {
           if (f.size > 5 * 1024 * 1024) return { error: `${f.name} : image trop lourde (5 Mo maximum)` };
-          const blob = await upload(`watches/${f.name}`, f, { access: "public", handleUploadUrl: "/api/upload", contentType: f.type });
+          const send = directUpload === "oidc" ? uploadPresigned : upload;
+          const blob = await send(`watches/${f.name}`, f, { access: "public", handleUploadUrl: "/api/upload", contentType: f.type });
           form.append("imageUrls", blob.url);
         }
       } catch (e) {

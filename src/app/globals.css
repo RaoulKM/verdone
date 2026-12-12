@@ -112,7 +112,6 @@
 .v-chart-fade { opacity: 0; animation: v-fade-in 1s ease-out 1.2s forwards; }
 .v-chart-pop { opacity: 0; animation: v-fade-in .6s ease-out 1.7s forwards; }
 @keyframes v-chart-draw { to { stroke-dashoffset: 0; } }
-@keyframes v-fade-in { to { opacity: 1; } }
 
 /* Animation d'ouverture (logo) */
 .v-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #12352a 0%, #0A1F17 55%, #06130e 100%); animation: v-intro-out .9s cubic-bezier(.7,0,.2,1) 2.3s forwards; }

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { getSettings, num } from "@/lib/settings";
-import { blobEnabled } from "@/lib/uploads";
+import { blobMode } from "@/lib/uploads";
 import { money, pct, dateShort, GENDER_LABEL, PAYMENT_LABEL, MONTHS } from "@/lib/format";
 import { nowDouala, monthStart } from "@/lib/stats";
 import { PageTitle, Kpi } from "@/components/admin/PageTitle";
@@ -149,7 +149,7 @@ export default async function WatchDetail({ params }: { params: Promise<{ id: st
           action={updateWatch.bind(null, w.id)}
           brands={brands.map((b) => b.name)}
           submitLabel="Enregistrer les modifications"
-          defaultVat={num(settings.vatRate, 19.25)} directUpload={blobEnabled()}
+          defaultVat={num(settings.vatRate, 19.25)} directUpload={blobMode()}
           values={{ ...w, brandName: w.brand?.name ?? "", vatRate: vat }}
         />
       </aside>

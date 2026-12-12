@@ -3,7 +3,7 @@ import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { getSettings, num } from "@/lib/settings";
-import { blobEnabled } from "@/lib/uploads";
+import { blobMode } from "@/lib/uploads";
 import { money, GENDER_LABEL } from "@/lib/format";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { WatchForm } from "@/components/admin/WatchForm";
@@ -86,7 +86,7 @@ export default async function Catalogue({ searchParams }: { searchParams: SP }) 
       <aside id="ajout" className="card w-full flex-1 basis-[300px] lg:max-w-[360px] 2xl:max-w-[400px] p-5">
         <h2 className="font-serif text-[30px] leading-none font-semibold">Ajouter une montre</h2>
         <p className="mt-1.5 mb-5 text-[13px] text-sage">Le stock et le coût viennent ensuite des entrées de stock.</p>
-        <WatchForm action={createWatch} brands={brands.map((b) => b.name)} submitLabel="Enregistrer la montre" defaultVat={num(settings.vatRate, 19.25)} directUpload={blobEnabled()} />
+        <WatchForm action={createWatch} brands={brands.map((b) => b.name)} submitLabel="Enregistrer la montre" defaultVat={num(settings.vatRate, 19.25)} directUpload={blobMode()} />
       </aside>
     </>
   );

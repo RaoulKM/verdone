@@ -16,7 +16,24 @@ export const MAX_BYTES = 5 * 1024 * 1024;
 export const UPLOAD_ROOT = path.join(process.cwd(), "storage", "uploads");
 const DIR = path.join(UPLOAD_ROOT, "watches");
 
-export const blobEnabled = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+/**
+ * Jeton Vercel Blob. Vercel le nomme BLOB_READ_WRITE_TOKEN par défaut, mais avec un préfixe
+ * personnalisé il devient <PREFIXE>_READ_WRITE_TOKEN : on accepte les deux.
+ */
+export function blobToken(): string | undefined {
+  if (process.env.BLOB_READ_WRITE_TOKEN) return process.env.BLOB_READ_WRITE_TOKEN;
+  for (const [k, v] of Object.entries(process.env)) {
+    if (k.endsWith("_READ_WRITE_TOKEN") && v?.startsWith("vercel_blob_rw_")) return v;
+  }
+  return undefined;
+}
+/** Mode d'envoi Vercel Blob : jeton classique, ou nouveau mode Vercel (store relié au projet : BLOB_STORE_ID + OIDC). */
+export function blobMode(): false | "token" | "oidc" {
+  if (blobToken()) return "token";
+  if (process.env.BLOB_STORE_ID) return "oidc";
+  return false;
+}
+export const blobEnabled = () => blobMode() !== false;
 
 /** Une URL Vercel Blob de notre boutique (envoi direct depuis le navigateur). */
 export function isBlobUrl(url: string) {
@@ -34,8 +51,12 @@ export async function saveImage(file: File): Promise<string> {
   if (file.size > MAX_BYTES) throw new Error("Image trop lourde (5 Mo maximum)");
   const name = `${Date.now()}-${randomBytes(6).toString("hex")}.${ext}`;
   if (blobEnabled()) {
-    const blob = await put(`watches/${name}`, file, { access: "public", contentType: file.type });
+    const blob = await put(`watches/${name}`, file, { access: "public", contentType: file.type, token: blobToken() });
     return blob.url;
+  }
+  if (process.env.VERCEL) {
+    // Sur Vercel le disque est en lecture seule : sans Blob, impossible d'enregistrer une photo.
+    throw new Error("Stockage des photos non configuré : reliez un store Vercel Blob au projet (Storage → Connect Project), puis redéployez.");
   }
   await mkdir(DIR, { recursive: true });
   await writeFile(path.join(DIR, name), Buffer.from(await file.arrayBuffer()));
@@ -44,7 +65,7 @@ export async function saveImage(file: File): Promise<string> {
 
 export async function removeImage(url: string) {
   if (isBlobUrl(url)) {
-    if (blobEnabled()) await del(url).catch(() => undefined);
+    if (blobEnabled()) await del(url, { token: blobToken() }).catch(() => undefined);
     return;
   }
   if (!url.startsWith("/uploads/watches/")) return; // ne supprime que nos propres fichiers (pas les photos de démo)
