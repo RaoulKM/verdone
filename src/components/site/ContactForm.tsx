@@ -15,10 +15,11 @@ export function ContactForm({ watches, defaultWatchId }: { watches: { id: string
   const [state, action, pending] = useActionState<PublicState, FormData>(sendContact, undefined);
   if (state?.ok) {
     return (
-      <div data-reveal className={`${frame} grid place-items-center text-center`}>
+      <div className={`${frame} grid min-h-[420px] place-items-center text-center`}>
         <div className="v-page grid justify-items-center gap-5">
           <LogoMark size={64} />
-          <p className="font-serif text-[34px] leading-tight font-light md:text-[42px]">Merci.<br /><em className="text-gold-light">{state.ok}</em></p>
+          <p className="text-[10px] uppercase tracking-[.4em] text-gold">Demande reçue</p>
+          <p className="max-w-[460px] font-serif text-[28px] leading-snug font-light italic text-gold-light md:text-[34px]">{state.ok}</p>
           <span className="h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
         </div>
       </div>
