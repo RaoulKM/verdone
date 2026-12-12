@@ -45,6 +45,16 @@ export function isBlobUrl(url: string) {
   }
 }
 
+/**
+ * Les photos Blob sont servies par notre route /media/<hôte>/<chemin> (voir app/media) :
+ * cela marche que le store Vercel Blob soit public ou privé.
+ */
+export const toMediaPath = (blobUrl: string) => {
+  const u = new URL(blobUrl);
+  return `/media/${u.hostname}${u.pathname}`;
+};
+export const fromMediaPath = (p: string) => `https://${p.slice("/media/".length)}`;
+
 export async function saveImage(file: File): Promise<string> {
   const ext = ALLOWED[file.type];
   if (!ext) throw new Error("Format non accepté (JPG, PNG ou WebP)");
@@ -52,7 +62,7 @@ export async function saveImage(file: File): Promise<string> {
   const name = `${Date.now()}-${randomBytes(6).toString("hex")}.${ext}`;
   if (blobEnabled()) {
     const blob = await put(`watches/${name}`, file, { access: "public", contentType: file.type, token: blobToken() });
-    return blob.url;
+    return toMediaPath(blob.url);
   }
   if (process.env.VERCEL) {
     // Sur Vercel le disque est en lecture seule : sans Blob, impossible d'enregistrer une photo.
@@ -64,6 +74,7 @@ export async function saveImage(file: File): Promise<string> {
 }
 
 export async function removeImage(url: string) {
+  if (url.startsWith("/media/")) url = fromMediaPath(url);
   if (isBlobUrl(url)) {
     if (blobEnabled()) await del(url, { token: blobToken() }).catch(() => undefined);
     return;

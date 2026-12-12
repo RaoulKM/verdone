@@ -10,7 +10,7 @@ import { requireUser } from "@/lib/auth";
 import { landedCost, saleBreakdown, weightedAverage } from "@/lib/calc";
 import { nextNumber } from "@/lib/numbering";
 import { slugify } from "@/lib/format";
-import { saveImage, removeImage, isBlobUrl } from "@/lib/uploads";
+import { saveImage, removeImage, isBlobUrl, toMediaPath } from "@/lib/uploads";
 import { DEFAULT_SETTINGS, type SettingKey } from "@/lib/settings";
 
 export type FormState = { error?: string; ok?: string } | undefined;
@@ -101,7 +101,7 @@ async function attachImages(watchId: string, form: FormData) {
   if (!files.length && !urls.length) return;
   let pos = await prisma.watchImage.count({ where: { watchId } });
   for (const url of urls.slice(0, 8)) {
-    await prisma.watchImage.create({ data: { watchId, url, position: pos++ } });
+    await prisma.watchImage.create({ data: { watchId, url: toMediaPath(url), position: pos++ } });
   }
   for (const f of files.slice(0, Math.max(0, 8 - urls.length))) {
     const url = await saveImage(f);

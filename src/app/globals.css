@@ -41,6 +41,20 @@
   .card { @apply rounded-[20px] border border-white/[.06] bg-card; }
   .field { @apply w-full rounded-[10px] border border-white/10 bg-field px-3 py-[11px] text-sm text-[#e9edE6] placeholder:text-[#6f8278] focus:outline-2 focus:outline-gold; }
   .label { @apply grid gap-1.5 text-xs text-mist; }
+  /* Formulaire « luxe » : champs soulignés, libellés espacés, filet d'or au focus */
+  .lx-sec { @apply col-span-2 mt-3 flex items-baseline gap-3 border-b border-gold/15 pb-2.5 first:mt-0; }
+  .lx-sec b { @apply font-serif text-[22px] font-normal italic text-gold; }
+  .lx-sec span { @apply text-[10px] font-semibold uppercase tracking-[.32em] text-[#c9d3cd]; }
+  .lx { @apply relative grid gap-1 pt-1 text-[9.5px] font-semibold uppercase tracking-[.26em] text-gold/75; }
+  .lx-in { @apply w-full appearance-none border-0 border-b border-white/12 bg-transparent px-0 pt-1.5 pb-2.5 text-[15px] font-normal normal-case tracking-normal text-ivory outline-none transition-colors placeholder:text-[#5f7268] focus:border-transparent; }
+  .lx-in option { @apply bg-ink-2 text-ivory; }
+  .lx-line { @apply pointer-events-none absolute right-0 bottom-0 left-0 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-gold-light to-transparent transition-transform duration-500; }
+  .lx-in:focus + .lx-line { @apply scale-x-100; }
+  .lx:focus-within { @apply text-gold-light; }
+  .lx-switch { @apply relative h-6 w-11 flex-none cursor-pointer appearance-none rounded-full border border-gold/40 bg-transparent transition-colors before:absolute before:top-[3px] before:left-[3px] before:h-4 before:w-4 before:rounded-full before:bg-gold/60 before:transition-transform before:duration-300 checked:border-gold checked:bg-gold/15 checked:before:translate-x-5 checked:before:bg-gold-light; }
+  .btn-lx { @apply relative mt-2 inline-flex min-h-[54px] items-center justify-center gap-3 overflow-hidden rounded-none border border-gold bg-gold text-[11px] font-bold uppercase tracking-[.32em] text-ink transition-colors hover:bg-[#e9cc85] disabled:opacity-60; }
+  .btn-lx::after { content: ""; @apply absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/35 transition-transform duration-700; transform: translateX(-120%) skewX(-12deg); }
+  .btn-lx:hover::after { transform: translateX(520%) skewX(-12deg); }
   .btn-admin { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-[18px] text-sm font-bold text-ink-2 transition-colors hover:bg-[#e9cc85] disabled:opacity-50; }
   .btn-outline { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-card px-4 text-sm font-semibold hover:border-gold/50; }
   .chip-ok { @apply rounded-full bg-leaf/15 px-2.5 py-1 text-xs font-semibold text-leaf-light; }
