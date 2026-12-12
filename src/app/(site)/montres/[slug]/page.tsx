@@ -45,14 +45,14 @@ export default async function WatchPage({ params }: { params: Params }) {
   return (
     <>
       <SiteHeader active="collection" />
-      <section className="bg-ivory px-8 pt-8 pb-20 text-ink">
+      <section className="bg-ivory px-5 pt-6 pb-16 text-ink md:px-8 md:pt-8 md:pb-20">
         <div className="mx-auto max-w-[1240px]">
           <p className="mb-7 text-xs tracking-[.14em] text-[#4a5a53]"><Link href="/">Accueil</Link> / <Link href="/collection">Collections</Link> / <span className="text-gold-dark">{w.name}</span></p>
-          <div className="flex flex-wrap gap-14">
-            <Gallery images={w.images.map((i) => ({ url: i.url, alt: i.alt ?? w.name }))} />
-            <div className="min-w-0 flex-1 basis-[400px]">
+          <div className="flex flex-wrap gap-8 md:gap-14">
+            <div className="v-in flex min-w-0 flex-1 basis-[300px] md:basis-[520px]"><Gallery images={w.images.map((i) => ({ url: i.url, alt: i.alt ?? w.name }))} /></div>
+            <div className="v-in min-w-0 flex-1 basis-[300px] md:basis-[400px]" style={{ ["--d" as string]: "200ms" }}>
               <p className="mb-2 text-xs uppercase tracking-[.2em] text-gold-dark">{[w.brand?.name, GENDER_LABEL[w.gender]].filter(Boolean).join(" · ")}</p>
-              <h1 className="font-serif text-6xl leading-none font-light">{w.name}</h1>
+              <h1 className="font-serif text-5xl leading-none font-light md:text-6xl">{w.name}</h1>
               <p className="mt-2 text-[13px] text-[#6a7a73]">Réf. {w.reference}</p>
               <div className="my-6 flex flex-wrap items-center gap-4">
                 <p className="text-[28px] font-semibold">{money(w.salePrice)} FCFA</p>
@@ -87,11 +87,11 @@ export default async function WatchPage({ params }: { params: Params }) {
         </div>
       </section>
       {related.length > 0 && (
-        <section className="bg-ivory-2 px-8 pt-18 pb-24 text-ink">
+        <section className="bg-ivory-2 px-5 pt-14 pb-20 text-ink md:px-8 md:pt-18 md:pb-24">
           <div className="mx-auto max-w-[1240px]">
             <h2 className="mb-9 text-center font-serif text-5xl font-light uppercase tracking-[.04em]">Vous aimerez aussi</h2>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6">
-              {related.map((r) => <WatchCard key={r.slug} w={r} tone="light" />)}
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-6">
+              {related.map((r, i) => <WatchCard key={r.slug} w={r} tone="light" delay={i * 120} />)}
             </div>
           </div>
         </section>

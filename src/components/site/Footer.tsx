@@ -6,7 +6,7 @@ export async function SiteFooter() {
   const s = await getSettings();
   return (
     <footer className="border-t border-gold/20 bg-[#06140f] text-mist">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-14 px-6 pt-20 pb-12 md:px-10">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-10 px-5 pt-16 pb-10 md:gap-14 md:px-10 md:pt-20 md:pb-12">
         <div className="basis-72">
           <p className="font-serif text-[32px] tracking-[.45em] text-gold">VERDONE</p>
           <p className="mt-4 text-sm leading-7 font-light">Montres d&apos;exception.{s.city && <><br />{s.city}</>}</p>

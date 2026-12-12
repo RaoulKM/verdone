@@ -58,19 +58,22 @@ export default async function Collection({ searchParams }: { searchParams: SP })
     <>
       <SiteHeader active="collection" />
       <section className="relative overflow-hidden">
-        <Image src="/images/d3.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[60%_50%]" />
+        <Image src="/images/d3.jpg" alt="" fill priority sizes="100vw" className="v-zoom object-cover object-[60%_50%]" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,26,20,.95)_0%,rgba(8,26,20,.6)_55%,rgba(8,26,20,.25)_100%)]" />
-        <div className="relative mx-auto max-w-[1240px] px-8 pt-28 pb-30">
-          <p className="mb-4 text-xs tracking-[.14em] text-sage"><Link href="/">Accueil</Link> / <span className="text-gold">Collections</span></p>
-          <h1 className="font-serif text-6xl leading-none font-light md:text-[88px]">La <em className="text-gold-light">collection</em></h1>
-          <p className="mt-3 max-w-[520px] leading-7 text-[#c3cdc6]">Toutes nos montres disponibles, mises à jour en temps réel depuis notre stock.</p>
+        <div className="relative mx-auto max-w-[1240px] px-5 pt-16 pb-16 md:px-8 md:pt-28 md:pb-30">
+          <p className="v-in mb-4 text-xs tracking-[.14em] text-sage"><Link href="/">Accueil</Link> / <span className="text-gold">Collections</span></p>
+          <h1 className="v-in font-serif text-[56px] leading-none font-light md:text-[88px]" style={{ ["--d" as string]: "150ms" }}>La <em className="text-gold-light">collection</em></h1>
+          <p className="v-in mt-3 max-w-[520px] leading-7 text-[#c3cdc6]" style={{ ["--d" as string]: "300ms" }}>Toutes nos montres disponibles, mises à jour en temps réel depuis notre stock.</p>
         </div>
       </section>
 
-      <section className="bg-ivory px-8 pt-12 pb-24 text-ink">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-start gap-12">
-          <form className="w-full max-w-[260px] flex-1 basis-56 text-sm" action="/collection">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[.2em]">Filtrer</p>
+      <section className="bg-ivory px-5 pt-8 pb-20 text-ink md:px-8 md:pt-12 md:pb-24">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-start gap-6 md:gap-12">
+          <div className="w-full lg:max-w-[260px] lg:flex-1 lg:basis-56">
+          <input id="filtres" type="checkbox" className="peer sr-only" />
+          <label htmlFor="filtres" className="flex min-h-11 w-full cursor-pointer items-center justify-between border border-ink px-4 text-xs font-bold uppercase tracking-[.2em] lg:hidden">Filtrer la collection <span aria-hidden>＋</span></label>
+          <form className="hidden pt-5 text-sm peer-checked:block lg:block lg:pt-0" action="/collection">
+            <p className="mb-5 hidden text-xs font-bold uppercase tracking-[.2em] lg:block">Filtrer</p>
             <label className="mb-5 block"><span className="sr-only">Rechercher</span>
               <input name="q" defaultValue={q} placeholder="Modèle, référence…" className="w-full border border-[#cdbf9f] bg-[#f7f2e8] px-3 py-2.5" />
             </label>
@@ -98,6 +101,7 @@ export default async function Collection({ searchParams }: { searchParams: SP })
             <input type="hidden" name="tri" value={tri} />
             <button className="mt-5 min-h-11 w-full bg-ink text-xs uppercase tracking-[.2em] text-ivory">Appliquer</button>
           </form>
+          </div>
 
           <div className="min-w-0 flex-[999_1_560px]">
             <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -112,8 +116,8 @@ export default async function Collection({ searchParams }: { searchParams: SP })
               </form>
             </div>
             {watches.length ? (
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-x-6 gap-y-10">
-                {watches.map((w) => <WatchCard key={w.slug} w={w} tone="light" />)}
+              <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] md:gap-x-6">
+                {watches.map((w, i) => <WatchCard key={w.slug} w={w} tone="light" delay={(i % 4) * 100} />)}
               </div>
             ) : (
               <p className="py-20 text-center font-serif text-3xl text-[#4a5a53]">Aucune montre ne correspond à ces critères.</p>

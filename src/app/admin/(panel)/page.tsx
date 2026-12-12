@@ -107,7 +107,7 @@ export default async function Apercu() {
         </div>
       </div>
 
-      <aside className="grid max-w-[320px] flex-1 basis-[280px] gap-5">
+      <aside className="grid w-full flex-1 basis-[280px] gap-5 lg:max-w-[320px]">
         <PriceCalculator defaultVat={num(settings.vatRate, 19.25)} />
         <section className="card p-5">
           <h2 className="mb-3.5 text-base font-bold">Objectifs de {monthName}</h2>

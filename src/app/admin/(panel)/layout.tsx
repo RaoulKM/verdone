@@ -30,39 +30,39 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const initials = user.name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-[#4f6457] p-4 text-[#e9ede6] md:p-8">
-      <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[30px] bg-panel p-5 shadow-[0_40px_90px_rgba(0,0,0,.45)]">
+    <div className="min-h-screen bg-[#4f6457] p-0 text-[#e9ede6] sm:p-4 md:p-8">
+      <div className="mx-auto min-h-screen max-w-[1440px] overflow-hidden bg-panel p-3.5 sm:min-h-0 sm:rounded-[30px] sm:p-5 shadow-[0_40px_90px_rgba(0,0,0,.45)]">
         <header className="flex flex-wrap items-center gap-3.5 px-1 pt-1 pb-5">
-          <Link href="/admin" className="flex w-[210px] items-center gap-3" aria-label="Verdone admin">
+          <Link href="/admin" className="flex items-center gap-3 lg:w-[210px]" aria-label="Verdone admin">
             <LogoMark size={38} filled />
             <span className="font-serif text-[22px] font-semibold tracking-[.3em] text-gold">VERDONE</span>
           </Link>
-          <div className="flex items-center gap-3 pr-2.5">
+          <div className="ml-auto flex items-center gap-3 pr-1 lg:ml-0 lg:pr-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1e4a35] text-[13px] font-bold text-gold-light outline-2 outline-offset-2 outline-gold">{initials}</div>
-            <div><p className="text-sm font-semibold">{user.name}</p><p className="text-xs text-sage">{user.role === "ADMIN" ? "Administrateur" : "Vendeur"}</p></div>
+            <div className="hidden sm:block"><p className="text-sm font-semibold">{user.name}</p><p className="text-xs text-sage">{user.role === "ADMIN" ? "Administrateur" : "Vendeur"}</p></div>
           </div>
-          <div className="rounded-xl border border-white/[.06] bg-card px-3.5 py-2">
+          <div className="min-w-0 flex-1 basis-[150px] rounded-xl border border-white/[.06] bg-card px-3.5 py-2 sm:flex-none sm:basis-auto">
             <p className="text-[11px] text-sage">CA du mois {evo !== null && <span className={`font-bold ${evo >= 0 ? "text-leaf-light" : "text-coral"}`}>{evo >= 0 ? "▲" : "▼"} {Math.abs(evo)} %</span>}</p>
             <p className="mt-0.5 text-[15px] font-bold">{money(cur.ttc)} FCFA</p>
           </div>
-          <div className="rounded-xl border border-white/[.06] bg-card px-3.5 py-2">
+          <div className="min-w-0 flex-1 basis-[150px] rounded-xl border border-white/[.06] bg-card px-3.5 py-2 sm:flex-none sm:basis-auto">
             <p className="text-[11px] text-sage">Bénéfice <span className="font-bold text-gold-light">{rate} %</span></p>
             <p className="mt-0.5 text-[15px] font-bold">{money(cur.margin)} FCFA</p>
           </div>
-          <div className="ml-auto flex items-center gap-2.5">
-            <Link href="/admin/ventes#vente" className="btn-admin">+ Enregistrer une vente</Link>
+          <div className="flex w-full items-center gap-2.5 sm:ml-auto sm:w-auto">
+            <Link href="/admin/ventes#vente" className="btn-admin w-full sm:w-auto">+ Enregistrer une vente</Link>
           </div>
         </header>
 
         <div className="flex flex-wrap items-start gap-5">
-          <aside className="flex max-w-[220px] flex-1 basis-[200px] flex-col gap-1.5">
-            <div className="mb-3.5 flex rounded-xl bg-card p-1 text-[13px]">
+          <aside className="flex w-full min-w-0 flex-col gap-1.5 lg:w-auto lg:max-w-[220px] lg:flex-1 lg:basis-[200px]">
+            <div className="mb-3.5 hidden rounded-xl lg:flex bg-card p-1 text-[13px]">
               <span className="flex-1 rounded-[9px] bg-[#1e3a2d] py-2 text-center font-semibold">Boutique</span>
               <Link href="/" className="flex-1 py-2 text-center text-sage hover:text-[#e9ede6]">Site ↗</Link>
             </div>
             <NavLinks pendingRequests={pending} />
             {starWatch && (
-              <div className="mt-5 overflow-hidden rounded-[18px] border border-gold/30 bg-card">
+              <div className="mt-5 hidden overflow-hidden rounded-[18px] border border-gold/30 bg-card lg:block">
                 <div className="relative h-[150px] bg-ink-3">
                   {starWatch.images[0] && <Image src={starWatch.images[0].url} alt={starWatch.name} fill sizes="220px" className="object-cover" />}
                 </div>
@@ -73,13 +73,16 @@ export default async function PanelLayout({ children }: { children: React.ReactN
                 </div>
               </div>
             )}
-            <form action={logout} className="mt-3">
+            <form action={logout} className="hidden lg:mt-3 lg:block">
               <button className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13px] text-sage hover:text-[#e9ede6]">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M9 4H5v16h4M16 16l4-4-4-4M20 12H9" /></svg>Déconnexion
               </button>
             </form>
           </aside>
           <div className="flex min-w-0 flex-[999_1_560px] flex-wrap items-start gap-5">{children}</div>
+          <form action={logout} className="w-full lg:hidden">
+            <button className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 px-3 py-3 text-[13px] text-sage">Déconnexion</button>
+          </form>
         </div>
       </div>
     </div>

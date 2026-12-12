@@ -2,7 +2,7 @@ export function PageTitle({ title, sub, children }: { title: string; sub?: strin
   return (
     <div className="flex w-full flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="font-serif text-[38px] leading-none font-semibold">{title}</h1>
+        <h1 className="font-serif text-[32px] leading-none font-semibold sm:text-[38px]">{title}</h1>
         {sub && <p className="mt-1.5 text-[13px] text-sage">{sub}</p>}
       </div>
       {children}

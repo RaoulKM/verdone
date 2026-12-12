@@ -24,7 +24,7 @@ export default async function Stock({ searchParams }: { searchParams: Promise<{ 
 
   return (
     <>
-      <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
+      <div className="flex min-w-0 flex-[999_1_560px] w-full flex-col gap-5">
         <PageTitle title="Stock & achats" sub="Chaque arrivage met à jour le stock et le coût de revient moyen" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <Kpi label="Valeur du stock" value={money(stockValue)} sub="Au coût de revient" accent />
@@ -57,7 +57,7 @@ export default async function Stock({ searchParams }: { searchParams: Promise<{ 
           </div>
         </section>
       </div>
-      <aside id="entree" className="card max-w-[340px] flex-1 basis-[300px] self-start p-5">
+      <aside id="entree" className="card w-full flex-1 basis-[300px] lg:max-w-[340px] self-start p-5">
         <h2 className="font-serif text-[30px] leading-none font-semibold">Nouvelle entrée</h2>
         <p className="mt-1.5 mb-5 text-[13px] text-sage">Le coût de revient se calcule pendant la saisie.</p>
         {watches.length ? (

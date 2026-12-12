@@ -18,7 +18,7 @@ export default async function Demandes({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
+      <div className="flex min-w-0 flex-[999_1_560px] w-full flex-col gap-5">
         <PageTitle title="Demandes clients" sub="Messages envoyés depuis le site" />
         <div className="flex gap-2 text-[13px]">
           <Link href="/admin/demandes" className={all ? "chip-mute" : "chip-warn"}>À traiter ({open})</Link>
@@ -45,7 +45,7 @@ export default async function Demandes({ searchParams }: { searchParams: Promise
           {!requests.length && <p className="card p-10 text-center text-sm text-sage">Aucune demande {all ? "" : "à traiter"} pour le moment.</p>}
         </div>
       </div>
-      <aside className="card max-w-[340px] flex-1 basis-[300px] self-start p-5">
+      <aside className="card w-full flex-1 basis-[300px] lg:max-w-[340px] self-start p-5">
         <h2 className="font-serif text-[30px] leading-none font-semibold">Newsletter</h2>
         <p className="mt-1.5 mb-4 text-[13px] text-sage">{subscribers.length} inscrit{subscribers.length > 1 ? "s" : ""} récent{subscribers.length > 1 ? "s" : ""}</p>
         <ul className="grid gap-2 text-[13px]">

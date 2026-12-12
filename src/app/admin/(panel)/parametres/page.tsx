@@ -14,7 +14,7 @@ export default async function Parametres() {
   const isAdmin = me.role === "ADMIN";
   return (
     <>
-      <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
+      <div className="flex min-w-0 flex-[999_1_560px] w-full flex-col gap-5">
         <PageTitle title="Paramètres" sub="Boutique, objectifs et coordonnées affichées sur le site" />
         <section className="card p-5">
           <h2 className="mb-4 text-base font-bold">Boutique</h2>
@@ -36,7 +36,7 @@ export default async function Parametres() {
         </section>
       </div>
       {isAdmin && (
-        <aside className="card max-w-[340px] flex-1 basis-[300px] self-start p-5">
+        <aside className="card w-full flex-1 basis-[300px] lg:max-w-[340px] self-start p-5">
           <h2 className="font-serif text-[30px] leading-none font-semibold">Nouvel accès</h2>
           <p className="mt-1.5 mb-5 text-[13px] text-sage">Un vendeur peut saisir ventes et stock, pas les paramètres.</p>
           <UserForm />

@@ -24,12 +24,12 @@ const ITEMS = [
 export function NavLinks({ pendingRequests }: { pendingRequests: number }) {
   const path = usePathname();
   return (
-    <nav className="flex flex-col gap-1.5">
+    <nav className="-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible lg:pb-0">
       {ITEMS.map((it) => {
         const active = it.href === "/admin" ? path === "/admin" : path.startsWith(it.href);
         return (
           <Link key={it.href} href={it.href} aria-current={active ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm ${active ? "bg-[linear-gradient(90deg,rgba(212,175,90,.22),rgba(212,175,90,.04))] font-bold text-gold-light shadow-[inset_2px_0_0_#D4AF5A]" : "text-mist hover:bg-white/[.04] hover:text-[#e9ede6]"}`}>
+            className={`flex flex-none items-center gap-3 rounded-xl px-3.5 py-3 text-sm whitespace-nowrap transition-colors lg:whitespace-normal ${active ? "bg-[linear-gradient(90deg,rgba(212,175,90,.22),rgba(212,175,90,.04))] font-bold text-gold-light shadow-[inset_2px_0_0_#D4AF5A]" : "text-mist hover:bg-white/[.04] hover:text-[#e9ede6]"}`}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">{ICONS[it.icon]}</svg>
             {it.label}
             {it.icon === "demandes" && pendingRequests > 0 && <span className="ml-auto rounded-full bg-leaf px-2 text-[11px] font-bold text-ink">{pendingRequests}</span>}
