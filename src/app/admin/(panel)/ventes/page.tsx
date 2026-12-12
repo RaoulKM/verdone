@@ -105,7 +105,7 @@ export default async function Ventes({ searchParams }: { searchParams: Promise<{
           </div>
         </section>
       </div>
-      <aside id="vente" className="card w-full flex-1 basis-[300px] lg:max-w-[340px] self-start p-5">
+      <aside id="vente" className="card w-full flex-1 basis-[300px] lg:max-w-[360px] 2xl:max-w-[400px] self-start p-5">
         <h2 className="font-serif text-[30px] leading-none font-semibold">Enregistrer une vente</h2>
         <p className="mt-1.5 mb-5 text-[13px] text-sage">Le stock baisse d&apos;une pièce et le bénéfice est calculé au coût moyen.</p>
         <SaleForm watches={watches.map((w) => ({ ...w, vatRate: Number(w.vatRate) }))} today={today} />

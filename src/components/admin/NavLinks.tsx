@@ -24,7 +24,7 @@ const ITEMS = [
 export function NavLinks({ pendingRequests }: { pendingRequests: number }) {
   const path = usePathname();
   return (
-    <nav className="-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible lg:pb-0">
+    <nav className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:overflow-visible">
       {ITEMS.map((it) => {
         const active = it.href === "/admin" ? path === "/admin" : path.startsWith(it.href);
         return (

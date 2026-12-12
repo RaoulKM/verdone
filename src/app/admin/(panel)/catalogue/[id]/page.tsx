@@ -142,7 +142,7 @@ export default async function WatchDetail({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <aside className="card w-full flex-1 basis-[300px] lg:max-w-[340px] self-start p-5">
+      <aside className="card w-full flex-1 basis-[300px] lg:max-w-[360px] 2xl:max-w-[400px] self-start p-5">
         <h2 className="font-serif text-[30px] leading-none font-semibold">Modifier la fiche</h2>
         <p className="mt-1.5 mb-5 text-[13px] text-sage">Les nouvelles photos s&apos;ajoutent aux existantes.</p>
         <WatchForm

@@ -1,8 +1,8 @@
 type Series = { values: number[]; color: string; glow?: boolean; area?: boolean; dashed?: boolean; label: string };
 
 /** Graphique en courbes (SVG, rendu serveur). */
-export function AreaChart({
-  series, labels, height = 266, unit = 1_000_000, unitLabel = "M", highlight, ariaLabel, smooth = true,
+function ChartSvg({
+  series, labels, height = 266, unit = 1_000_000, unitLabel = "M", highlight, ariaLabel, smooth = true, W = 640, uid = "c", className = "",
 }: {
   series: Series[];
   labels: string[];
@@ -12,8 +12,11 @@ export function AreaChart({
   highlight?: { index: number; title: string; subtitle: string };
   ariaLabel: string;
   smooth?: boolean;
+  W?: number;
+  uid?: string;
+  className?: string;
 }) {
-  const W = 640, left = 56, right = 624, top = 24, bottom = height - 36;
+  const left = 56, right = W - 16, top = 24, bottom = height - 36;
   const n = labels.length;
   const max = Math.max(1, ...series.flatMap((s) => s.values));
   const step = niceStep(max / unit / 4);
@@ -34,23 +37,23 @@ export function AreaChart({
     }
     return d;
   };
-  const labelEvery = n > 16 ? Math.ceil(n / 12) : 1;
+  const labelEvery = n > 16 ? Math.ceil(n / (W > 800 ? 16 : 12)) : 1;
   const hx = highlight ? X(highlight.index) : 0;
   const hy = highlight ? Y(series[0]?.values[highlight.index] ?? 0) : 0;
   const boxX = highlight ? (hx > W / 2 ? hx - 150 : hx + 18) : 0;
   const fmt = (v: number) => `${String(+v.toFixed(2)).replace(".", ",")}${unitLabel ? ` ${unitLabel}` : ""}`;
 
   return (
-    <svg viewBox={`0 0 ${W} ${height}`} className="block h-auto w-full font-sans" role="img" aria-label={ariaLabel}>
+    <svg viewBox={`0 0 ${W} ${height}`} className={`block h-auto w-full font-sans ${className}`} role="img" aria-label={ariaLabel}>
       <defs>
         {series.map((s, i) => (
-          <linearGradient key={i} id={`area-${i}`} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient key={i} id={`${uid}-area-${i}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={s.color} stopOpacity=".32" />
             <stop offset="1" stopColor={s.color} stopOpacity="0" />
           </linearGradient>
         ))}
-        <radialGradient id="glow"><stop offset="0" stopColor="#D4AF5A" stopOpacity=".3" /><stop offset="1" stopColor="#D4AF5A" stopOpacity="0" /></radialGradient>
-        <filter id="lineGlow" x="-10%" y="-30%" width="120%" height="160%">
+        <radialGradient id={`${uid}-glow`}><stop offset="0" stopColor="#D4AF5A" stopOpacity=".3" /><stop offset="1" stopColor="#D4AF5A" stopOpacity="0" /></radialGradient>
+        <filter id={`${uid}-lineGlow`} x="-10%" y="-30%" width="120%" height="160%">
           <feGaussianBlur stdDeviation="4" result="b" />
           <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
@@ -64,13 +67,13 @@ export function AreaChart({
           </g>
         );
       })}
-      {highlight && <circle cx={hx} cy={hy} r="120" fill="url(#glow)" />}
+      {highlight && <circle cx={hx} cy={hy} r="120" fill={`url(#${uid}-glow)`} />}
       {series.map((s, i) => {
         const d = path(s.values);
         return (
           <g key={s.label}>
-            {s.area && s.values.length > 0 && <path d={`${d} L${X(s.values.length - 1)} ${bottom} L${left} ${bottom} Z`} fill={`url(#area-${i})`} />}
-            <path d={d} fill="none" stroke={s.color} strokeWidth={s.dashed ? 1.5 : 2.5} strokeDasharray={s.dashed ? "5 5" : undefined} filter={s.glow ? "url(#lineGlow)" : undefined} />
+            {s.area && s.values.length > 0 && <path d={`${d} L${X(s.values.length - 1)} ${bottom} L${left} ${bottom} Z`} fill={`url(#${uid}-area-${i})`} />}
+            <path d={d} fill="none" stroke={s.color} strokeWidth={s.dashed ? 1.5 : 2.5} strokeDasharray={s.dashed ? "5 5" : undefined} filter={s.glow ? `url(#${uid}-lineGlow)` : undefined} />
           </g>
         );
       })}
@@ -99,4 +102,19 @@ export function Sparkline({ values, color = "#3DBE4A" }: { values: number[]; col
   const mx = Math.max(...values), mn = Math.min(...values);
   const d = values.map((y, i) => `${i ? "L" : "M"}${((i * 60) / Math.max(1, values.length - 1)).toFixed(1)} ${(18 - ((y - mn) / (mx - mn || 1)) * 16).toFixed(1)}`).join(" ");
   return <svg viewBox="0 0 60 20" width="60" height="20" aria-hidden="true"><path d={d} fill="none" stroke={color} strokeWidth="1.6" /></svg>;
+}
+
+type ChartProps = Omit<Parameters<typeof ChartSvg>[0], "W" | "uid" | "className">;
+
+let seq = 0;
+/** Version étroite sur mobile/tablette, version large (texte lisible, moins haute) sur grand écran. */
+export function AreaChart(props: ChartProps) {
+  const uid = `ch${++seq}`;
+  const h = props.height ?? 266;
+  return (
+    <>
+      <ChartSvg {...props} uid={`${uid}n`} className="2xl:hidden" />
+      <ChartSvg {...props} W={1100} height={Math.round(h * 1.1)} uid={`${uid}w`} className="hidden 2xl:block" />
+    </>
+  );
 }

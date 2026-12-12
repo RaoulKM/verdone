@@ -83,7 +83,7 @@ export default async function Catalogue({ searchParams }: { searchParams: SP }) 
         </section>
         <p className="px-1 text-xs text-sage">Coût de revient = moyenne pondérée des entrées de stock (achat + transport + droits). Marge calculée sur le prix HT.</p>
       </div>
-      <aside id="ajout" className="card w-full flex-1 basis-[300px] lg:max-w-[340px] p-5">
+      <aside id="ajout" className="card w-full flex-1 basis-[300px] lg:max-w-[360px] 2xl:max-w-[400px] p-5">
         <h2 className="font-serif text-[30px] leading-none font-semibold">Ajouter une montre</h2>
         <p className="mt-1.5 mb-5 text-[13px] text-sage">Le stock et le coût viennent ensuite des entrées de stock.</p>
         <WatchForm action={createWatch} brands={brands.map((b) => b.name)} submitLabel="Enregistrer la montre" defaultVat={num(settings.vatRate, 19.25)} directUpload={blobEnabled()} />
