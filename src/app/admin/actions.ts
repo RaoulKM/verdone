@@ -10,7 +10,7 @@ import { requireUser } from "@/lib/auth";
 import { landedCost, saleBreakdown, weightedAverage } from "@/lib/calc";
 import { nextNumber } from "@/lib/numbering";
 import { slugify } from "@/lib/format";
-import { saveImage, removeImage } from "@/lib/uploads";
+import { saveImage, removeImage, isBlobUrl } from "@/lib/uploads";
 import { DEFAULT_SETTINGS, type SettingKey } from "@/lib/settings";
 
 export type FormState = { error?: string; ok?: string } | undefined;
@@ -96,10 +96,14 @@ async function uniqueSlug(base: string, exceptId?: string) {
 
 async function attachImages(watchId: string, form: FormData) {
   const files = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
-  if (!files.length) return;
-  const count = await prisma.watchImage.count({ where: { watchId } });
-  let pos = count;
-  for (const f of files.slice(0, 8)) {
+  // Photos déjà envoyées sur Vercel Blob par le navigateur
+  const urls = form.getAll("imageUrls").map(String).filter(isBlobUrl);
+  if (!files.length && !urls.length) return;
+  let pos = await prisma.watchImage.count({ where: { watchId } });
+  for (const url of urls.slice(0, 8)) {
+    await prisma.watchImage.create({ data: { watchId, url, position: pos++ } });
+  }
+  for (const f of files.slice(0, Math.max(0, 8 - urls.length))) {
     const url = await saveImage(f);
     await prisma.watchImage.create({ data: { watchId, url, position: pos++ } });
   }

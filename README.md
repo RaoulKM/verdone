@@ -77,6 +77,7 @@ Copiez `.env.example` en `.env`, puis remplissez :
 | `DIRECT_URL` | URL Neon **sans** `-pooler` (utilisée pour les migrations) |
 | `SESSION_SECRET` | 32 caractères minimum. Générer : `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Premier compte administrateur créé par le seed |
+| `BLOB_READ_WRITE_TOKEN` | Jeton Vercel Blob pour les photos. Ajouté automatiquement par Vercel quand le store est relié au projet. Vide en local |
 
 Le fichier `.env` ne doit jamais être partagé ni envoyé sur Git.
 
@@ -111,13 +112,26 @@ Dashboard : http://localhost:3000/admin (identifiants = `ADMIN_EMAIL` / `ADMIN_P
 
 ## Photos
 
-Les photos envoyées depuis le dashboard sont enregistrées dans `storage/uploads/` et servies par `/uploads/...`.
-Cela fonctionne sur un serveur classique (VPS, PC).
-**Sur Vercel, le disque n'est pas permanent** : avant la mise en ligne sur Vercel, il faudra brancher Vercel Blob
-(seul `src/lib/uploads.ts` est à adapter).
+Le stockage des photos s'adapte tout seul :
+
+- **Sur Vercel** (`BLOB_READ_WRITE_TOKEN` présent) : les photos sont stockées sur **Vercel Blob**.
+  Elles partent directement du navigateur vers Blob (route `/api/upload`, réservée aux utilisateurs connectés),
+  ce qui contourne la limite de 4,5 Mo par requête de Vercel. 5 Mo maximum par photo, 8 photos par envoi.
+- **En local** (pas de jeton) : les photos vont dans `storage/uploads/` et sont servies par `/uploads/...`.
+
+Le store Blob doit être en accès **public** (les photos sont affichées sur le site).
+Pour tester Blob depuis votre PC : `npx vercel env pull .env.local` récupère le jeton.
 
 Les photos de démonstration (`public/images`) viennent de Pexels (voir `public/images/credits.json`).
 Certaines montrent le logo d'une autre marque sur le cadran : à remplacer par vos propres photos.
+
+## Mise en ligne sur Vercel
+
+1. Importer le dépôt dans Vercel.
+2. Dans *Settings → Environment Variables* : `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`
+   (`BLOB_READ_WRITE_TOKEN` est déjà ajouté par le store Blob relié au projet).
+3. Créer les tables une fois depuis votre PC, avec les URL Neon dans `.env` : `npx prisma migrate deploy`, puis `npm run db:seed`.
+4. Déployer. La commande `build` génère le client Prisma automatiquement.
 
 ## Structure
 
@@ -128,5 +142,6 @@ src/app/admin/     dashboard (login + (panel)/...) et actions serveur
 src/components/    composants site, admin, graphiques
 src/lib/           calculs, formatage, session, accès base
 src/proxy.ts       protection des routes /admin
+src/app/api/upload jeton d'envoi Vercel Blob
 docs/captures/     captures d'écran de ce README
 ```

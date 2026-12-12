@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { upload } from "@vercel/blob/client";
 import type { FormState } from "@/app/admin/actions";
 import { FormStatus } from "./FormStatus";
 
@@ -12,15 +13,33 @@ export type WatchFormValues = {
 };
 
 export function WatchForm({
-  action, values = {}, brands, submitLabel, defaultVat,
+  action, values = {}, brands, submitLabel, defaultVat, directUpload = false,
 }: {
   action: (s: FormState, f: FormData) => Promise<FormState>;
   values?: WatchFormValues;
   brands: string[];
   submitLabel: string;
   defaultVat: number;
+  /** true sur Vercel : les photos partent directement vers Vercel Blob */
+  directUpload?: boolean;
 }) {
-  const [state, formAction, pending] = useActionState(action, undefined);
+  async function submit(prev: FormState, form: FormData): Promise<FormState> {
+    if (directUpload) {
+      const files = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0).slice(0, 8);
+      form.delete("images");
+      try {
+        for (const f of files) {
+          if (f.size > 5 * 1024 * 1024) return { error: `${f.name} : image trop lourde (5 Mo maximum)` };
+          const blob = await upload(`watches/${f.name}`, f, { access: "public", handleUploadUrl: "/api/upload", contentType: f.type });
+          form.append("imageUrls", blob.url);
+        }
+      } catch (e) {
+        return { error: `Envoi des photos impossible : ${e instanceof Error ? e.message : "erreur inconnue"}` };
+      }
+    }
+    return action(prev, form);
+  }
+  const [state, formAction, pending] = useActionState(submit, undefined);
   const v = values;
   return (
     <form action={formAction} className="grid grid-cols-2 gap-3.5">
