@@ -101,6 +101,7 @@ npm run db:import -- --masquer-demo  # idem, et retire du site les 9 montres de 
 ```
 
 Les photos (vue studio, vue inclinée, coffret) sont dans `public/images/catalogue/`. Les données sont dans `prisma/catalogue-curren.json`.
+Le stock de départ est enregistré comme un arrivage du fournisseur NJ Global Trade, au prix d'achat de 4 500 FCFA par pièce (champ `purchasePrice` du JSON).
 La commande peut être relancée : les fiches et les photos sont mises à jour, mais le stock n'est jamais modifié.
 
 ## 4. Lancer

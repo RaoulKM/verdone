@@ -25,7 +25,8 @@
         "alt": "Curren Octogonale Argent, cadran gris, cuir gris, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-OCTO-BICOLORE-OR-CADRAN-VERT-CUIR-VERT",
@@ -53,7 +54,8 @@
         "alt": "Curren Octogonale Bicolore or, cadran vert, cuir vert, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-OCTO-ARGENT-CADRAN-BLEU-CUIR-BLEU",
@@ -81,7 +83,8 @@
         "alt": "Curren Octogonale Argent, cadran bleu, cuir bleu, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9007-OR-ROSE-CADRAN-BLEU",
@@ -109,7 +112,8 @@
         "alt": "Curren 9007 Or rose, cadran bleu, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9007-OR-ROSE-CADRAN-BLANC",
@@ -137,7 +141,8 @@
         "alt": "Curren 9007 Or rose, cadran blanc, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9007-TOUT-OR-ROSE",
@@ -165,7 +170,8 @@
         "alt": "Curren 9007 Tout or rose, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9007-DORE-CADRAN-BLANC",
@@ -193,7 +199,8 @@
         "alt": "Curren 9007 Doré, cadran blanc, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9007-ARGENT",
@@ -221,7 +228,8 @@
         "alt": "Curren 9007 Argent, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9094-DORE-CADRAN-NOIR",
@@ -249,7 +257,8 @@
         "alt": "Curren 9094 Doré, cadran noir, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9094-DORE-CADRAN-BLANC",
@@ -277,7 +286,8 @@
         "alt": "Curren 9094 Doré, cadran blanc, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9094-ARGENT",
@@ -305,7 +315,8 @@
         "alt": "Curren 9094 Argent, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9094-BICOLORE-CADRAN-VERT",
@@ -333,7 +344,8 @@
         "alt": "Curren 9094 Bicolore, cadran vert, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9094-BICOLORE-CADRAN-NOIR",
@@ -361,7 +373,8 @@
         "alt": "Curren 9094 Bicolore, cadran noir, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9068-BICOLORE-CADRAN-BLEU-CIEL",
@@ -389,7 +402,8 @@
         "alt": "Curren 9068 Bicolore, cadran bleu ciel, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9068-BICOLORE-CADRAN-CHAMPAGNE",
@@ -417,7 +431,8 @@
         "alt": "Curren 9068 Bicolore, cadran champagne, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9068-TOUT-OR-ROSE",
@@ -445,7 +460,8 @@
         "alt": "Curren 9068 Tout or rose, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9068-BICOLORE-CADRAN-GRIS-FONCE",
@@ -473,7 +489,8 @@
         "alt": "Curren 9068 Bicolore, cadran gris foncé, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9079-GRIS-BLEU",
@@ -501,7 +518,8 @@
         "alt": "Curren 9079 Gris-bleu, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9079-BLANC-BOITIER-DORE",
@@ -529,7 +547,8 @@
         "alt": "Curren 9079 Blanc, boîtier doré, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9079-VERT-FONCE",
@@ -557,7 +576,8 @@
         "alt": "Curren 9079 Vert foncé, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9079-VERT-CLAIR",
@@ -585,7 +605,8 @@
         "alt": "Curren 9079 Vert clair, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9079-KAKI",
@@ -613,7 +634,8 @@
         "alt": "Curren 9079 Kaki, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9079-MARRON-FONCE",
@@ -628,7 +650,8 @@
     "featured": false,
     "tag": null,
     "images": [],
-    "published": false
+    "published": false,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9052-NOIR-ET-OR-ROSE",
@@ -656,7 +679,8 @@
         "alt": "Curren 9052 Noir et or rose, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9052-TOUT-OR-ROSE",
@@ -684,7 +708,8 @@
         "alt": "Curren 9052 Tout or rose, dans son coffret"
       }
     ],
-    "published": true
+    "published": true,
+    "purchasePrice": 4500
   },
   {
     "reference": "CUR-9052-ARGENT",
@@ -699,6 +724,7 @@
     "featured": false,
     "tag": "Dernière pièce",
     "images": [],
-    "published": false
+    "published": false,
+    "purchasePrice": 4500
   }
 ]
