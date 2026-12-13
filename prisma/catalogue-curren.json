@@ -1,0 +1,704 @@
+[
+  {
+    "reference": "CUR-OCTO-ARGENT-CADRAN-GRIS-CUIR-GRIS",
+    "slug": "curren-octo-argent-cadran-gris-cuir-gris",
+    "name": "Curren Octogonale",
+    "shortLabel": "Argent, cadran gris, cuir gris",
+    "gender": "HOMME",
+    "strap": "Cuir effet croco",
+    "description": "Montre homme au boîtier octogonal, cadran ligné et bracelet en cuir effet croco. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 13500,
+    "stock": 3,
+    "featured": true,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-gris-studio.jpg",
+        "alt": "Curren Octogonale Argent, cadran gris, cuir gris, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-gris-incline.jpg",
+        "alt": "Curren Octogonale Argent, cadran gris, cuir gris, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-gris-coffret.jpg",
+        "alt": "Curren Octogonale Argent, cadran gris, cuir gris, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-OCTO-BICOLORE-OR-CADRAN-VERT-CUIR-VERT",
+    "slug": "curren-octo-bicolore-or-cadran-vert-cuir-vert",
+    "name": "Curren Octogonale",
+    "shortLabel": "Bicolore or, cadran vert, cuir vert",
+    "gender": "HOMME",
+    "strap": "Cuir effet croco",
+    "description": "Montre homme au boîtier octogonal, cadran ligné et bracelet en cuir effet croco. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 13500,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-vert-studio.jpg",
+        "alt": "Curren Octogonale Bicolore or, cadran vert, cuir vert, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-vert-incline.jpg",
+        "alt": "Curren Octogonale Bicolore or, cadran vert, cuir vert, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-vert-coffret.jpg",
+        "alt": "Curren Octogonale Bicolore or, cadran vert, cuir vert, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-OCTO-ARGENT-CADRAN-BLEU-CUIR-BLEU",
+    "slug": "curren-octo-argent-cadran-bleu-cuir-bleu",
+    "name": "Curren Octogonale",
+    "shortLabel": "Argent, cadran bleu, cuir bleu",
+    "gender": "HOMME",
+    "strap": "Cuir effet croco",
+    "description": "Montre homme au boîtier octogonal, cadran ligné et bracelet en cuir effet croco. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 13500,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-bleu-studio.jpg",
+        "alt": "Curren Octogonale Argent, cadran bleu, cuir bleu, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-bleu-incline.jpg",
+        "alt": "Curren Octogonale Argent, cadran bleu, cuir bleu, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-homme-octogonal-bleu-coffret.jpg",
+        "alt": "Curren Octogonale Argent, cadran bleu, cuir bleu, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9007-OR-ROSE-CADRAN-BLEU",
+    "slug": "curren-9007-or-rose-cadran-bleu",
+    "name": "Curren 9007",
+    "shortLabel": "Or rose, cadran bleu",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à chiffres romains avec guichet date, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 2,
+    "featured": true,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-bleu-studio.jpg",
+        "alt": "Curren 9007 Or rose, cadran bleu, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-bleu-incline.jpg",
+        "alt": "Curren 9007 Or rose, cadran bleu, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-bleu-coffret.jpg",
+        "alt": "Curren 9007 Or rose, cadran bleu, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9007-OR-ROSE-CADRAN-BLANC",
+    "slug": "curren-9007-or-rose-cadran-blanc",
+    "name": "Curren 9007",
+    "shortLabel": "Or rose, cadran blanc",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à chiffres romains avec guichet date, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-blanc-studio.jpg",
+        "alt": "Curren 9007 Or rose, cadran blanc, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-blanc-incline.jpg",
+        "alt": "Curren 9007 Or rose, cadran blanc, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-blanc-coffret.jpg",
+        "alt": "Curren 9007 Or rose, cadran blanc, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9007-TOUT-OR-ROSE",
+    "slug": "curren-9007-tout-or-rose",
+    "name": "Curren 9007",
+    "shortLabel": "Tout or rose",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à chiffres romains avec guichet date, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-studio.jpg",
+        "alt": "Curren 9007 Tout or rose, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-incline.jpg",
+        "alt": "Curren 9007 Tout or rose, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-or-rose-coffret.jpg",
+        "alt": "Curren 9007 Tout or rose, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9007-DORE-CADRAN-BLANC",
+    "slug": "curren-9007-dore-cadran-blanc",
+    "name": "Curren 9007",
+    "shortLabel": "Doré, cadran blanc",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à chiffres romains avec guichet date, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9007-dore-blanc-studio.jpg",
+        "alt": "Curren 9007 Doré, cadran blanc, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-dore-blanc-incline.jpg",
+        "alt": "Curren 9007 Doré, cadran blanc, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-dore-blanc-coffret.jpg",
+        "alt": "Curren 9007 Doré, cadran blanc, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9007-ARGENT",
+    "slug": "curren-9007-argent",
+    "name": "Curren 9007",
+    "shortLabel": "Argent",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à chiffres romains avec guichet date, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9007-argent-studio.jpg",
+        "alt": "Curren 9007 Argent, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-argent-incline.jpg",
+        "alt": "Curren 9007 Argent, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9007-argent-coffret.jpg",
+        "alt": "Curren 9007 Argent, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9094-DORE-CADRAN-NOIR",
+    "slug": "curren-9094-dore-cadran-noir",
+    "name": "Curren 9094",
+    "shortLabel": "Doré, cadran noir",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à petit cadran orné de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12200,
+    "stock": 3,
+    "featured": true,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9094-dore-noir-studio.jpg",
+        "alt": "Curren 9094 Doré, cadran noir, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-dore-noir-incline.jpg",
+        "alt": "Curren 9094 Doré, cadran noir, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-dore-noir-coffret.jpg",
+        "alt": "Curren 9094 Doré, cadran noir, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9094-DORE-CADRAN-BLANC",
+    "slug": "curren-9094-dore-cadran-blanc",
+    "name": "Curren 9094",
+    "shortLabel": "Doré, cadran blanc",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à petit cadran orné de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12200,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9094-dore-blanc-studio.jpg",
+        "alt": "Curren 9094 Doré, cadran blanc, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-dore-blanc-incline.jpg",
+        "alt": "Curren 9094 Doré, cadran blanc, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-dore-blanc-coffret.jpg",
+        "alt": "Curren 9094 Doré, cadran blanc, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9094-ARGENT",
+    "slug": "curren-9094-argent",
+    "name": "Curren 9094",
+    "shortLabel": "Argent",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à petit cadran orné de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12200,
+    "stock": 3,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9094-argent-studio.jpg",
+        "alt": "Curren 9094 Argent, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-argent-incline.jpg",
+        "alt": "Curren 9094 Argent, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-argent-coffret.jpg",
+        "alt": "Curren 9094 Argent, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9094-BICOLORE-CADRAN-VERT",
+    "slug": "curren-9094-bicolore-cadran-vert",
+    "name": "Curren 9094",
+    "shortLabel": "Bicolore, cadran vert",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à petit cadran orné de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12200,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9094-bicolore-vert-studio.jpg",
+        "alt": "Curren 9094 Bicolore, cadran vert, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-bicolore-vert-incline.jpg",
+        "alt": "Curren 9094 Bicolore, cadran vert, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-bicolore-vert-coffret.jpg",
+        "alt": "Curren 9094 Bicolore, cadran vert, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9094-BICOLORE-CADRAN-NOIR",
+    "slug": "curren-9094-bicolore-cadran-noir",
+    "name": "Curren 9094",
+    "shortLabel": "Bicolore, cadran noir",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme à petit cadran orné de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12200,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9094-bicolore-noir-studio.jpg",
+        "alt": "Curren 9094 Bicolore, cadran noir, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-bicolore-noir-incline.jpg",
+        "alt": "Curren 9094 Bicolore, cadran noir, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9094-bicolore-noir-coffret.jpg",
+        "alt": "Curren 9094 Bicolore, cadran noir, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9068-BICOLORE-CADRAN-BLEU-CIEL",
+    "slug": "curren-9068-bicolore-cadran-bleu-ciel",
+    "name": "Curren 9068",
+    "shortLabel": "Bicolore, cadran bleu ciel",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme au cadran décoré de fleurs et serti de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12800,
+    "stock": 2,
+    "featured": true,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-bleu-ciel-studio.jpg",
+        "alt": "Curren 9068 Bicolore, cadran bleu ciel, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-bleu-ciel-incline.jpg",
+        "alt": "Curren 9068 Bicolore, cadran bleu ciel, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-bleu-ciel-coffret.jpg",
+        "alt": "Curren 9068 Bicolore, cadran bleu ciel, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9068-BICOLORE-CADRAN-CHAMPAGNE",
+    "slug": "curren-9068-bicolore-cadran-champagne",
+    "name": "Curren 9068",
+    "shortLabel": "Bicolore, cadran champagne",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme au cadran décoré de fleurs et serti de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12800,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-champagne-studio.jpg",
+        "alt": "Curren 9068 Bicolore, cadran champagne, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-champagne-incline.jpg",
+        "alt": "Curren 9068 Bicolore, cadran champagne, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-champagne-coffret.jpg",
+        "alt": "Curren 9068 Bicolore, cadran champagne, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9068-TOUT-OR-ROSE",
+    "slug": "curren-9068-tout-or-rose",
+    "name": "Curren 9068",
+    "shortLabel": "Tout or rose",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme au cadran décoré de fleurs et serti de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12800,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9068-or-rose-studio.jpg",
+        "alt": "Curren 9068 Tout or rose, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-or-rose-incline.jpg",
+        "alt": "Curren 9068 Tout or rose, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-or-rose-coffret.jpg",
+        "alt": "Curren 9068 Tout or rose, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9068-BICOLORE-CADRAN-GRIS-FONCE",
+    "slug": "curren-9068-bicolore-cadran-gris-fonce",
+    "name": "Curren 9068",
+    "shortLabel": "Bicolore, cadran gris foncé",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme au cadran décoré de fleurs et serti de strass, bracelet en acier. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12800,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-gris-fonce-studio.jpg",
+        "alt": "Curren 9068 Bicolore, cadran gris foncé, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-gris-fonce-incline.jpg",
+        "alt": "Curren 9068 Bicolore, cadran gris foncé, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9068-bicolore-gris-fonce-coffret.jpg",
+        "alt": "Curren 9068 Bicolore, cadran gris foncé, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9079-GRIS-BLEU",
+    "slug": "curren-9079-gris-bleu",
+    "name": "Curren 9079",
+    "shortLabel": "Gris-bleu",
+    "gender": "FEMME",
+    "strap": "Cuir",
+    "description": "Montre femme à chiffres romains, cadran soleillé et bracelet en cuir. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12000,
+    "stock": 1,
+    "featured": true,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9079-gris-bleu-studio.jpg",
+        "alt": "Curren 9079 Gris-bleu, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-gris-bleu-incline.jpg",
+        "alt": "Curren 9079 Gris-bleu, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-gris-bleu-coffret.jpg",
+        "alt": "Curren 9079 Gris-bleu, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9079-BLANC-BOITIER-DORE",
+    "slug": "curren-9079-blanc-boitier-dore",
+    "name": "Curren 9079",
+    "shortLabel": "Blanc, boîtier doré",
+    "gender": "FEMME",
+    "strap": "Cuir",
+    "description": "Montre femme à chiffres romains, cadran soleillé et bracelet en cuir. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12000,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9079-blanc-dore-studio.jpg",
+        "alt": "Curren 9079 Blanc, boîtier doré, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-blanc-dore-incline.jpg",
+        "alt": "Curren 9079 Blanc, boîtier doré, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-blanc-dore-coffret.jpg",
+        "alt": "Curren 9079 Blanc, boîtier doré, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9079-VERT-FONCE",
+    "slug": "curren-9079-vert-fonce",
+    "name": "Curren 9079",
+    "shortLabel": "Vert foncé",
+    "gender": "FEMME",
+    "strap": "Cuir",
+    "description": "Montre femme à chiffres romains, cadran soleillé et bracelet en cuir. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12000,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9079-vert-fonce-studio.jpg",
+        "alt": "Curren 9079 Vert foncé, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-vert-fonce-incline.jpg",
+        "alt": "Curren 9079 Vert foncé, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-vert-fonce-coffret.jpg",
+        "alt": "Curren 9079 Vert foncé, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9079-VERT-CLAIR",
+    "slug": "curren-9079-vert-clair",
+    "name": "Curren 9079",
+    "shortLabel": "Vert clair",
+    "gender": "FEMME",
+    "strap": "Cuir",
+    "description": "Montre femme à chiffres romains, cadran soleillé et bracelet en cuir. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12000,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9079-vert-clair-studio.jpg",
+        "alt": "Curren 9079 Vert clair, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-vert-clair-incline.jpg",
+        "alt": "Curren 9079 Vert clair, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-vert-clair-coffret.jpg",
+        "alt": "Curren 9079 Vert clair, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9079-KAKI",
+    "slug": "curren-9079-kaki",
+    "name": "Curren 9079",
+    "shortLabel": "Kaki",
+    "gender": "FEMME",
+    "strap": "Cuir",
+    "description": "Montre femme à chiffres romains, cadran soleillé et bracelet en cuir. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12000,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9079-kaki-studio.jpg",
+        "alt": "Curren 9079 Kaki, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-kaki-incline.jpg",
+        "alt": "Curren 9079 Kaki, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9079-kaki-coffret.jpg",
+        "alt": "Curren 9079 Kaki, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9079-MARRON-FONCE",
+    "slug": "curren-9079-marron-fonce",
+    "name": "Curren 9079",
+    "shortLabel": "Marron foncé",
+    "gender": "FEMME",
+    "strap": "Cuir",
+    "description": "Montre femme à chiffres romains, cadran soleillé et bracelet en cuir. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12000,
+    "stock": 2,
+    "featured": false,
+    "tag": null,
+    "images": [],
+    "published": false
+  },
+  {
+    "reference": "CUR-9052-NOIR-ET-OR-ROSE",
+    "slug": "curren-9052-noir-et-or-rose",
+    "name": "Curren 9052",
+    "shortLabel": "Noir et or rose",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme au bracelet en acier à maillons ouverts, attaches serties de strass. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 1,
+    "featured": true,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9052-noir-or-rose-studio.jpg",
+        "alt": "Curren 9052 Noir et or rose, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9052-noir-or-rose-incline.jpg",
+        "alt": "Curren 9052 Noir et or rose, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9052-noir-or-rose-coffret.jpg",
+        "alt": "Curren 9052 Noir et or rose, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9052-TOUT-OR-ROSE",
+    "slug": "curren-9052-tout-or-rose",
+    "name": "Curren 9052",
+    "shortLabel": "Tout or rose",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme au bracelet en acier à maillons ouverts, attaches serties de strass. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [
+      {
+        "url": "/images/catalogue/verdone-9052-or-rose-studio.jpg",
+        "alt": "Curren 9052 Tout or rose, vue de face"
+      },
+      {
+        "url": "/images/catalogue/verdone-9052-or-rose-incline.jpg",
+        "alt": "Curren 9052 Tout or rose, vue inclinée"
+      },
+      {
+        "url": "/images/catalogue/verdone-9052-or-rose-coffret.jpg",
+        "alt": "Curren 9052 Tout or rose, dans son coffret"
+      }
+    ],
+    "published": true
+  },
+  {
+    "reference": "CUR-9052-ARGENT",
+    "slug": "curren-9052-argent",
+    "name": "Curren 9052",
+    "shortLabel": "Argent",
+    "gender": "FEMME",
+    "strap": "Acier",
+    "description": "Montre femme au bracelet en acier à maillons ouverts, attaches serties de strass. Mouvement quartz, résistante à l'eau.",
+    "salePrice": 12600,
+    "stock": 1,
+    "featured": false,
+    "tag": "Dernière pièce",
+    "images": [],
+    "published": false
+  }
+]

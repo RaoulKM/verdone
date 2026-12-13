@@ -93,6 +93,16 @@ Pour ne pas créer les données de démonstration : `SEED_DEMO=false npm run db:
 
 Après une modification de `prisma/schema.prisma` : `npx prisma migrate dev --name description_du_changement`.
 
+### Catalogue réel (montres Curren)
+
+```bash
+npm run db:import                    # ajoute les 26 montres Curren et leurs 72 photos
+npm run db:import -- --masquer-demo  # idem, et retire du site les 9 montres de démonstration
+```
+
+Les photos (vue studio, vue inclinée, coffret) sont dans `public/images/catalogue/`. Les données sont dans `prisma/catalogue-curren.json`.
+La commande peut être relancée : les fiches et les photos sont mises à jour, mais le stock n'est jamais modifié.
+
 ## 4. Lancer
 
 ```bash
